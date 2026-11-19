@@ -1,0 +1,17 @@
+#!/usr/bin/openrc-run
+
+description="snap daemon"
+supervisor=supervise-daemon
+command=/usr/lib/snapd/compat/snapd-run
+directory=/
+output_log=/var/log/snapd.log
+error_log=/var/log/snapd.log
+respawn_delay=2
+respawn_max=0
+
+depend() {
+	need snapd-mounts
+	want dbus
+	after net
+	before xdm display-manager
+}

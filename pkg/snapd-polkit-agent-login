@@ -1,0 +1,20 @@
+#!/bin/sh
+# Run from XDG autostart at graphical login: hand the display to the user's
+# OpenRC session (user.$USER, started by pam_openrc) and (re)start the polkit
+# agent there. OpenRC filters the environment of user services, so the
+# display variables go through a file the service sources.
+command -v rc-service >/dev/null || exit 0
+[ -n "${XDG_RUNTIME_DIR:-}" ] && [ -d "$XDG_RUNTIME_DIR/openrc" ] || exit 0
+rc-service --user --exists snapd-polkit-agent 2>/dev/null || exit 0
+env=$XDG_RUNTIME_DIR/snapd-polkit-agent.env
+umask 077
+: > "$env.tmp" || exit 0
+for v in WAYLAND_DISPLAY DISPLAY XAUTHORITY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE \
+         XDG_SESSION_DESKTOP DESKTOP_SESSION; do
+    eval "val=\${$v-}"
+    [ -n "$val" ] || continue
+    q=$(printf '%s' "$val" | sed "s/'/'\\\\''/g")
+    printf "export %s='%s'\n" "$v" "$q" >> "$env.tmp"
+done
+mv -f "$env.tmp" "$env"
+exec rc-service --user snapd-polkit-agent restart >/dev/null 2>&1

@@ -1,0 +1,13 @@
+#!/usr/bin/openrc-run
+
+description="polkit agent for the OpenRC user session"
+command=/usr/lib/snapd/compat/snapd-polkit-agent
+command_background=yes
+pidfile="$XDG_RUNTIME_DIR/snapd-polkit-agent.pid"
+output_log="$XDG_RUNTIME_DIR/snapd-polkit-agent.log"
+error_log="$XDG_RUNTIME_DIR/snapd-polkit-agent.log"
+
+start_pre() {
+	[ -r "$XDG_RUNTIME_DIR/snapd-polkit-agent.env" ] && . "$XDG_RUNTIME_DIR/snapd-polkit-agent.env"
+	return 0
+}

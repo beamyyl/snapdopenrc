@@ -1,0 +1,20 @@
+#!/usr/bin/openrc-run
+
+description="user services of installed snaps"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+
+depend() {
+	want dbus snapd.session-agent
+}
+
+start() {
+	ebegin "Starting snap user services"
+	/usr/lib/snapd/compat/systemctl --user snapd-compat-boot services
+	eend $?
+}
+
+stop() {
+	ebegin "Stopping snap user services"
+	/usr/lib/snapd/compat/systemctl --user snapd-compat-shutdown
+	eend $?
+}

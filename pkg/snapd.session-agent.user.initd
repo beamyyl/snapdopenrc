@@ -1,0 +1,16 @@
+#!/usr/bin/openrc-run
+
+description="snapd user session agent"
+supervisor=supervise-daemon
+command=/usr/bin/snap
+command_args="userd --agent"
+output_log="$XDG_RUNTIME_DIR/snapd-session-agent.log"
+error_log="$XDG_RUNTIME_DIR/snapd-session-agent.log"
+respawn_delay=2
+respawn_max=5
+respawn_period=60
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=$XDG_RUNTIME_DIR/bus}"
+
+depend() {
+	want dbus
+}

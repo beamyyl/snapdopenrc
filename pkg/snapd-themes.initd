@@ -1,0 +1,14 @@
+#!/usr/bin/openrc-run
+
+description="GTK and cursor themes for snaps"
+
+depend() {
+	need localmount
+	after snapd-mounts
+}
+
+start() {
+	ebegin "Syncing themes for snaps"
+	cd / && timeout 60 /usr/lib/snapd/compat/snapd-theme-sync >>/var/log/snapd-themes.log 2>&1
+	eend 0
+}

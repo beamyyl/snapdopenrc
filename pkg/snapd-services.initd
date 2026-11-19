@@ -1,0 +1,20 @@
+#!/usr/bin/openrc-run
+
+description="services of installed snaps"
+
+depend() {
+	need snapd-mounts
+	want snapd
+}
+
+start() {
+	ebegin "Starting snap services"
+	cd / && /usr/lib/snapd/compat/systemctl snapd-compat-boot services >>/var/log/snapd-services.log 2>&1
+	eend $?
+}
+
+stop() {
+	ebegin "Stopping snap services"
+	cd / && /usr/lib/snapd/compat/systemctl snapd-compat-shutdown >>/var/log/snapd-services.log 2>&1
+	eend $?
+}

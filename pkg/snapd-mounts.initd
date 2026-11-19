@@ -1,0 +1,14 @@
+#!/usr/bin/openrc-run
+
+description="mount installed snaps"
+
+depend() {
+	need localmount
+	after modules
+}
+
+start() {
+	ebegin "Mounting snaps"
+	cd / && /usr/lib/snapd/compat/systemctl snapd-compat-boot mounts >>/var/log/snapd-mounts.log 2>&1
+	eend $?
+}

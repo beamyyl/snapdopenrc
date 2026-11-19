@@ -1,0 +1,8 @@
+/snapd/
+pkg/src/
+pkg/pkg/
+*.tar.xz
+*.pkg.tar.zst
+build.log
+PKGBUILD.bak
+__pycache__/
