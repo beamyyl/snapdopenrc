@@ -44,7 +44,8 @@ Always build with `-C`: the Go build directory is not rebuilt otherwise.
   graphical one. The user services run in it, and so does everything they start or D-Bus activates. The desktop's
   polkit agent only covers the graphical session, so polkit can't ask for a password there. snap-store then shows
   "Something went wrong", and snapd logs `polkit error: Authorization requires interaction`.
-  An XDG autostart entry (`/etc/xdg/autostart/snapd-polkit-agent.desktop`) runs at graphical login. OpenRC filters the
+  An XDG autostart entry (`/etc/xdg/autostart/snapd-polkit-agent.desktop`) runs at graphical login. It must not set
+  `X-GNOME-Autostart-Phase`: gnome-session 49+ silently skips such entries. OpenRC filters the
   environment of user services, so the entry writes the display variables to `$XDG_RUNTIME_DIR/snapd-polkit-agent.env`,
   then restarts the user service `snapd-polkit-agent`. That service sources the file and runs polkit-gnome (or the
   KDE, MATE or LXQt agent) in the OpenRC user session. The agent isn't in a runlevel; only the autostart entry starts it.
