@@ -6,3 +6,4 @@ pkg/pkg/
 build.log
 PKGBUILD.bak
 __pycache__/
+build-gentoo/
